@@ -1,14 +1,28 @@
 {
-  "name": "oracle",
+  "dependencies": {
+    "diagnostics_channel": "^1.1.0",
+    "discord.js": "^14.26.4",
+    "dotenv": "^17.4.2",
+    "node": "^26.3.0"
+  },
+  "name": "oracle-reminder",
   "version": "1.0.0",
+  "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hyperded/Oracle-Reminder.git"
+  },
+  "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
-  "dependencies": {
-    "discord.js": "^14.21.0"
-  }
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/hyperded/Oracle-Reminder/issues"
+  },
+  "homepage": "https://github.com/hyperded/Oracle-Reminder#readme"
 }
