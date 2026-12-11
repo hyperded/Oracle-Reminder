@@ -7,7 +7,7 @@ import fs from 'node:fs/promises'
 import { manual_command_handle } from './manual_handle/manual_command_handle.js'
 import { Client, Events, GatewayIntentBits, GuildMessageManager, ChannelType, Partials, SlashCommandBuilder } from 'discord.js'
 import { } from './slash_command_handle.js'
-const token = process.env.TOKEN;
+const token = process.env.DISCORD_TOKEN;
 import { PREREQUISITES_PATH } from './channel_management.js';
 import { channel } from 'node:diagnostics_channel';
 export const TEXT_COMMANDS = ["add channel", "remove channel"]
