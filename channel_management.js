@@ -106,4 +106,13 @@ export async function remove_channel_via_msg(msg_source) {
   let msg = await remove_from_prerequisites(server_id, channel_id);
   msg_source.send(msg)
 }
+export async function add_channel_via_msg_with_ids(server_id, channel_id) {
+  let msg = await save_to_prerequisites(server_id, channel_id);
+  msg_source.send(msg)
+
+}
+export async function remove_channel_via_msg_with_ids(server_id, channel_id) {
+  let msg = await remove_from_prerequisites(server_id, channel_id);
+  msg_source.send(msg)
+}
 

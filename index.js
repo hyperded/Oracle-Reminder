@@ -1,11 +1,14 @@
 // TODO:
 // when bot first join auto add 1st channel
 // improve parsing for text commands
+// change text cmd from add-channel into channel with subcommands with add and remove
 import 'dotenv/config'
 import fs from 'node:fs/promises'
-import { manual_command_handle } from './manual_command_handle.js'
+import { manual_command_handle } from './manual_handle/manual_command_handle.js'
 import { Client, Events, GatewayIntentBits, GuildMessageManager, ChannelType, Partials, SlashCommandBuilder } from 'discord.js'
+import { } from './slash_command_handle.js'
 const token = process.env.TOKEN;
+import { PREREQUISITES_PATH } from './channel_management.js';
 import { channel } from 'node:diagnostics_channel';
 export const TEXT_COMMANDS = ["add channel", "remove channel"]
 // Create a new client instance
