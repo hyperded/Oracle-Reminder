@@ -5,7 +5,7 @@ channel_scb.setName('text_summary')
   .setDescription('summary text via ai (cringe ik)')
   .addSubcommand(subcommand =>
     subcommand
-      .setName('msg count')
+      .setName('msg_count')
       .setDescription('Message count')
   )
 async function execute(interaction) {
@@ -36,3 +36,4 @@ async function send_to_ai(messages) {
 
   return response.output_text;
 }
+export { execute }

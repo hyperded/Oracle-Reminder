@@ -1,27 +1,27 @@
-import { Client } from '@modelcontextprotocol/client';
-import { StreamableHTTPClientTransport } from '@modelcontextprotocol/client/streamableHttp';
+import 'dotenv/config';
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { GoogleGenAI } from '@google/genai';
 
 class MCPToolLoop {
-  constructor(url, model = 'gemini-3.1-flash-lite') {
+  constructor(url, token = process.env.DISCORD_MCP_HTTP_TOKEN, model = 'gemini-3.1-flash-lite') {
     this.mcp = new Client({
       name: 'discord-bot',
       version: '1.0.0'
     });
 
     this.transport = new StreamableHTTPClientTransport(
-      new URL(url)
+      new URL(url),
+      token
+        ? {
+          requestInit: {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          }
+        }
+        : undefined
     );
-
-    this.ai = new GoogleGenAI({
-      apiKey: process.env.GEMINI_API_KEY
-    });
-
-    this.model = model;
-    this.tools = [];
-    this.connected = false;
   }
-
   async connect() {
     await this.mcp.connect(this.transport);
 
@@ -89,4 +89,4 @@ class MCPToolLoop {
     }
   }
 }
-
+export { MCPToolLoop }

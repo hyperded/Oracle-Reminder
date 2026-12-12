@@ -10,7 +10,15 @@ import { } from './slash_command_handle.js'
 const token = process.env.DISCORD_TOKEN;
 import { PREREQUISITES_PATH } from './channel_management.js';
 import { channel } from 'node:diagnostics_channel';
-export const TEXT_COMMANDS = ["add channel", "remove channel"]
+import { MCPToolLoop } from './ai_stuff/MCPToolLoop.js'
+import { execute as channel_management } from './slash_cmd_handle/ChannelManagement.js'
+import { execute as text_summary } from './slash_cmd_handle/text_summary.js';
+
+export const MANUAL_TEXT_COMMANDS = ["add channel", "remove channel"]
+const slash_commands = {
+  channel_manage: channel_management,
+  text_summary: text_summary
+}
 // Create a new client instance
 const client = new Client({
   intents: [GatewayIntentBits.Guilds,
@@ -54,4 +62,9 @@ client.once(Events.ClientReady, async readyClient => {
 client.login(token);
 client.on("interactionCreate",)
 client.on('messageCreate', manual_command_handle)
-
+client.on("interactionCreate", async interaction => {
+  const cmd = slash_commands[interaction.commandName]
+  if (cmd) {
+    await cmd(interaction)
+  }
+})
